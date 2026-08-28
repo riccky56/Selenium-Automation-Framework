@@ -1,3 +1,4 @@
+
 package Testing.Tests;
 
 import Pages.CartPage;
@@ -67,8 +68,10 @@ public class ValidateThatUserCanMakeOrder extends BaseTest {
         DataReader dataReader = new DataReader();
         List<HashMap<String, String>> data;
         data = dataReader.getJsonDataToMap(System.getProperty("user.dir") + "//src//test//java//Testing//Data//purchaseOrder.json");
-        // Return the final result back to the caller.
-        return new Object[][]{{data.getFirst()}};
+        if (data == null || data.isEmpty()) {
+            throw new IllegalStateException("No purchase order test data found in purchaseOrder.json");
+        }
+        return new Object[][]{{data.get(0)}};
     }
 
 }
