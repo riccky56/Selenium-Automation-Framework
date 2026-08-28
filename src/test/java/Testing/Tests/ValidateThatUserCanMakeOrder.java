@@ -11,6 +11,7 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -67,7 +68,7 @@ public class ValidateThatUserCanMakeOrder extends BaseTest {
     public Object[][] getData() throws IOException {
         DataReader dataReader = new DataReader();
         List<HashMap<String, String>> data;
-        data = dataReader.getJsonDataToMap(System.getProperty("user.dir") + "//src//test//java//Testing//Data//purchaseOrder.json");
+        data = dataReader.getJsonDataToMap(System.getProperty("user.dir") + File.separator + "src" + File.separator + "test" + File.separator + "java" + File.separator + "Testing" + File.separator + "Data" + File.separator + "purchaseOrder.json");
         if (data == null || data.isEmpty()) {
             throw new IllegalStateException("No purchase order test data found in purchaseOrder.json");
         }

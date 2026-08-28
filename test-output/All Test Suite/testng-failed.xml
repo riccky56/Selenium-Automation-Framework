@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="tests" name="Failed suite [All Test Suite]">
+  <listeners>
+    <listener class-name="Testing.TestComponent.Listeners"/>
+  </listeners>
+  <test thread-count="5" parallel="tests" name="SubmitOrderTest(failed)">
+    <classes>
+      <class name="Testing.Tests.ValidateThatUserCanMakeOrder">
+        <methods>
+          <include name="orderHistoryTest"/>
+          <include name="close"/>
+          <include name="submitOrder"/>
+          <include name="launchApplication"/>
+        </methods>
+      </class> <!-- Testing.Tests.ValidateThatUserCanMakeOrder -->
+    </classes>
+  </test> <!-- SubmitOrderTest(failed) -->
+  <test thread-count="5" parallel="tests" name="InvalidOrder(failed)">
+    <classes>
+      <class name="Testing.Tests.InvalidOrder">
+        <methods>
+          <include name="productErrorValidation"/>
+          <include name="close"/>
+          <include name="launchApplication"/>
+        </methods>
+      </class> <!-- Testing.Tests.InvalidOrder -->
+    </classes>
+  </test> <!-- InvalidOrder(failed) -->
+  <test thread-count="5" parallel="tests" name="ValidDataToRegister(failed)">
+    <classes>
+      <class name="Testing.Tests.ValidDataToRegister">
+        <methods>
+          <include name="TestValidData"/>
+          <include name="close"/>
+          <include name="launchApplication"/>
+        </methods>
+      </class> <!-- Testing.Tests.ValidDataToRegister -->
+    </classes>
+  </test> <!-- ValidDataToRegister(failed) -->
+  <test thread-count="5" parallel="tests" name="InvalidLogin(failed)">
+    <classes>
+      <class name="Testing.Tests.InvalidLogin">
+        <methods>
+          <include name="loginErrorValidation"/>
+          <include name="close"/>
+          <include name="launchApplication"/>
+        </methods>
+      </class> <!-- Testing.Tests.InvalidLogin -->
+    </classes>
+  </test> <!-- InvalidLogin(failed) -->
+</suite> <!-- Failed suite [All Test Suite] -->
