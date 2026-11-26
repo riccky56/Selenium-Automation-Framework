@@ -23,6 +23,7 @@ public class BasePage {
 
     @FindBy(xpath = "//div/div/ul/li[@id='topcartlink']/a")
     WebElement shoppingCart;
+    
     @FindBy(css = "div[class='header-links'] a[class='account']")
     WebElement accountbtn;
 
